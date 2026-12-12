@@ -93,6 +93,26 @@ body{margin:0}
  .photo-heading p{font-size:11px}
 }
 
+
+/* Stack every content section vertically */
+#slot{
+ width:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ gap:clamp(18px,3vw,28px);
+}
+#slot > .card,
+#slot > .photo-memories{
+ width:min(100%,920px);
+ max-width:920px;
+ margin-inline:auto;
+}
+#slot > .letter{order:1}
+#slot > .photo-memories{order:2}
+.shell{align-content:start;justify-items:center}
+
 </style>
 </head>
 <body>
