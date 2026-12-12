@@ -1,0 +1,8 @@
+{
+  "name": "moaz-basent-love",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}
