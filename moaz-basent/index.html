@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7e7ec"><meta name="robots" content="noindex,nofollow">
-<title>من معاذ إلى بسنت | رسالة حب</title>
+<title>إلى بسنت | من معاذ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -52,20 +52,20 @@ footer{margin-top:20px;color:#b18495;font:10px Georgia,serif;letter-spacing:.08e
 <div class="topline" id="topline"><b>♥</b><span>رسالة مخصوصة من معاذ</span><b>♥</b></div>
 <div id="slot">
 <section class="card" aria-labelledby="title">
-<div class="seal" aria-hidden="true">♥</div><p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
-<h1 id="title">فيه حاجة حلوة<br>مستنياكي <span>يا بسنت</span></h1>
-<p class="intro">قبل ما تفتحي المفاجأة، فيه تاريخ صغير لازم تفتكريه...<br>ولو عرفتيه، هتلاقي كلام معمول مخصوص علشانك.</p>
-<div class="nickname">لأحلى يبسبوستي <span>♡</span></div>
+<div class="seal" aria-hidden="true">♥</div><p class="eyebrow">A PRIVATE LETTER · FROM MOAZ</p>
+<h1 id="title">إلى بسنت،<br><span>فيه كلام حابب أقولهولك</span></h1>
+<p class="intro">في رسالة كتبتها ليكي، وحبيت أخلي الوصول ليها مرتبط بتاريخ له معنى.<br>اكتبي التاريخ، واقريها على مهلك.</p>
+<div class="nickname">بسنت <span>·</span> يا يبسبوستي</div>
 <form id="unlock-form">
-<label for="password">إيه هو التاريخ المميز؟</label>
+<label for="password">التاريخ</label>
 <div class="input"><span aria-hidden="true">✦</span><input id="password" type="password" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="اكتبي الباسورد هنا" required><span aria-hidden="true">♡</span></div>
-<p class="hint" id="feedback" aria-live="polite">التاريخ ده مفتاح المفاجأة ❤️</p>
-<button id="submit" type="submit"><span>افتحي هديتك</span><span>♥</span></button>
+<p class="hint" id="feedback" aria-live="polite">اكتبي التاريخ بالأرقام لفتح الرسالة.</p>
+<button id="submit" type="submit"><span>اقرئي الرسالة</span><span>♥</span></button>
 </form>
-<p class="footnote">الهدية دي معمولالك إنتِ وبس.</p>
+<p class="footnote">رسالة شخصية من معاذ إلى بسنت.</p>
 </section>
 </div>
-<footer>Made with <b>♥</b> by Moaaz</footer>
+<footer>MOAZ  ·  FOR BASANT</footer>
 </main>
 <script>
 const form=document.getElementById("unlock-form");
@@ -88,7 +88,7 @@ form.addEventListener("submit",async event=>{
   document.getElementById("slot").innerHTML=
    '<section class="card letter" aria-labelledby="letter-title"><div class="letter-head"><div class="letter-seal">♥</div><p class="kicker">A LETTER FROM '+sender.toUpperCase()+'</p><span class="tag">مخصوص ليكي</span></div>'+
    '<h1 id="letter-title">إلى '+recipient+'،<br><span>أجمل حكاياتي</span></h1><div class="rule">♥</div>'+
-   '<p class="letter-intro">اقري الكلام ده على مهلك يا '+nickname+'...</p><article class="letter-body">'+letter+'</article>'+
+   '<p class="letter-intro">اقري الكلام ده براحتك يا '+nickname+'...</p><article class="letter-body">'+letter+'</article>'+
    '<div class="signature"><span>بكل الحب اللي في قلبي</span><strong>'+sender+' ♥</strong></div>'+
    '<div class="bottom"><span>صُنعت بكل الحب</span><b>♡</b><span>علشانك إنتِ فقط</span></div></section>';
   document.getElementById("shell").classList.add("is-open");window.scrollTo({top:0,behavior:"smooth"});
