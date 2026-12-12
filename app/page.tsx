@@ -1,0 +1,21 @@
+"use client";
+import { FormEvent, useEffect, useState } from "react";
+export default function Home() {
+ const [password,setPassword]=useState(""); const [error,setError]=useState(""); const [busy,setBusy]=useState(false); const [unlocked,setUnlocked]=useState(false);
+ useEffect(()=>{const root=document.getElementById("hearts");if(!root)return;for(let i=0;i<22;i++){const h=document.createElement("span");h.className="heart";h.textContent=["♥","♡","❤"][i%3];h.style.left=(Math.random()*100)+"%";h.style.animationDuration=(9+Math.random()*12)+"s";h.style.animationDelay=(-Math.random()*18)+"s";h.style.fontSize=(12+Math.random()*22)+"px";root.appendChild(h)}},[]);
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/unlock",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"جربي تاني يا يبسبوستي");setUnlocked(true)}catch(e){setError(e instanceof Error?e.message:"حصلت مشكلة بسيطة، جربي تاني")}finally{setBusy(false)}}
+ return <><div className="hearts" id="hearts"/><main><section className="card"><div className="orb">♡</div><div className="eyebrow">A LITTLE SURPRISE FROM MOAZ</div>
+ {!unlocked?<div><h1 className="title">بسنت… يا يبسبوستي ❤️</h1><p className="sub">معاكي مفاجأة صغيرة مستخبية هنا،<br/>بس الأول لازم تدخلي كلمة السر اللي بينا.</p><form onSubmit={submit}><div className="field"><input value={password} onChange={e=>setPassword(e.target.value)} inputMode="numeric" autoComplete="off" placeholder="كلمة السر هنا" aria-label="كلمة السر" required/><button className="btn" disabled={busy}>{busy?"ثواني بس…":"افتحي المفاجأة ♡"}</button></div></form><div className="error" aria-live="polite">{error}</div><div className="hint">تلميح: تاريخ مميز جدًا ❤️</div></div>:
+ <article className="letter"><div className="eyebrow center">TO MY FAVORITE PERSON</div><h2>إلى بسنت… يبسبوستي ❤️</h2>
+ <p>يا بسنت، يا أجمل صدفة وأحلى حاجة حصلتلي، أنا مش عارف أبدأ كلامي منين، لأن مهما كتبت ومهما حاولت أوصفلك إنتي غالية عندي قد إيه، هيفضل جوايا كلام ومشاعر أكبر من أي رسالة.</p>
+ <p>عايزك تعرفي إن وجودك في حياتي فارق معايا بجد. بقيت أحب التفاصيل الصغيرة اللي بتجمعنا، كلامنا وضحكتك وطريقتك في الهزار وحتى أبسط لحظة بتكوني فيها موجودة. ساعات يومي كله بيتغير لمجرد رسالة منك، وساعات كلمة واحدة منك بتخليني أنسى أي حاجة مضايقاني.</p>
+ <p>إنتي مش بس حبيبتي، إنتي صاحبتي والإنسانة اللي بحب أحكيلها عن يومي وأشاركها الحاجات الحلوة والوحشة. بحب إنك تكوني أول واحدة تيجي في بالي لما يحصل معايا أي حاجة، وبحب إني أكون أنا كمان الشخص اللي تقدري ترجعي له وإنتي مطمنة.</p>
+ <p>أنا مش محتاج مناسبة علشان أقولك إنك غالية عندي. إنتي تستاهلي الحب والاهتمام والكلام الحلو كل يوم، ومش محتاجة تعملي أي حاجة زيادة علشان تبقي مميزة. إنتي حلوة زي ما إنتي، بطبيعتك وبكل تفاصيلك، حتى الحاجات الصغيرة اللي يمكن إنتي مش واخدة بالك منها.</p>
+ <p>ولو في يوم الدنيا كانت تقيلة أو مزاجك مش أحسن حاجة، افتكري إن فيه معاذ بيتمنى يشوفك مبسوطة، وبيحب يطمن عليكي، وبيفرح من قلبه لما يلاقيكي بخير. نفسي أكون سبب في ضحكة على وشك، وراحة في قلبك، وذكرى حلوة كل ما تفتكريها تبتسمي.</p>
+ <p>يا يبسبوستي، أنا بحب أدلعك وأرخم عليكي وأسمع صوتك وأشوف ضحكتك. بحب إن لينا تفاصيلنا وكلامنا اللي محدش يفهمه غيرنا. وحتى كلمة «يبسبوستي» دي، بقت بالنسبالي أكتر من مجرد دلع؛ دي كلمة فيها حنية وحب وبتفكرني بيكي إنتي وبس.</p>
+ <p>مش بوعدك إن كل يوم هيكون مثالي، بس أوعدك إني هفضل أحاول أخلي وجودي في حياتك حاجة حلوة، أسمعك وأفهمك وأقدّر زعلك قبل فرحك، وأفتكر دايمًا إن قلبك أمانة. نفسي نفضل نخلق ذكريات كتير، ونضحك على مواقفنا، ونفتكر الأيام دي بعدين ونبتسم.</p>
+ <p>دي هدية صغيرة على قد ما قدرت أعمل، لكن اللي جوا قلبي أكبر من أي صفحة وأي كلام. خليكي دايمًا مبسوطة، وافتكري إنك غالية ومحبوبة، وإن الرسالة دي اتعملت مخصوص علشانك إنتي، ومحدش غيرك هو المقصود بيها.</p>
+ <p>بحبك يا بسنت، وبحب أدلعك وأقولك يا يبسبوستي، ودي هتفضل كلمتي المفضلة ليكي. ❤️</p>
+ <div className="divider"/><div className="sign">من معاذ، بكل الحب اللي في قلبي ❤️</div><div className="tiny">كل ما ترجعي هنا… افتكري إنك مميزة عندي ♡</div></article>}
+ </section></main></>;
+}
